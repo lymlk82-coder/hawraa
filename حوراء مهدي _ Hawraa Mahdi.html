@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندسة حوراء مهدي | تصميم وتطوير المواقع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        pureWhite: '#ffffff',
+                        pinkSoft: '#fff0f5',
+                        pinkBlush: '#fce4ec',
+                        pinkPetal: '#f8bbd0',
+                        roseAccent: '#e91e63',
+                        crimsonRose: '#d32f2f',
+                    },
+                    boxShadow: {
+                        'lux-pink': '0 10px 35px -10px rgba(233, 30, 99, 0.16)',
+                        'lux-hover': '0 20px 40px -12px rgba(211, 47, 47, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 8% 15%, rgba(255, 240, 245, 0.95) 0%, transparent 42%),
+                radial-gradient(circle at 92% 85%, rgba(252, 228, 236, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 50% 50%, #ffffff 0%, #fffafd 100%);
+            color: #4a152b;
+            overflow-x: hidden;
+        }
+
+        /* Floating Butterflies & Red/White Roses Animation */
+        .floating-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floater {
+            position: absolute;
+            opacity: 0.55;
+            user-select: none;
+            animation: driftUp linear infinite;
+        }
+
+        @keyframes driftUp {
+            0% {
+                transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translateY(50vh) translateX(30px) rotate(10deg) scale(1.05);
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-25px) rotate(-8deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        .flutter {
+            display: inline-block;
+            animation: flutter 1.6s ease-in-out infinite;
+        }
+
+        @keyframes flutter {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.72) rotate(9deg); }
+        }
+
+        /* Crisp White Glass Header */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #f8bbd0;
+        }
+
+        /* Gradient Rose Text */
+        .text-gradient-rose {
+            background: linear-gradient(135deg, #d32f2f, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card-white {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseAccent selection:text-white relative">
+
+    <!-- Floating Decorative Butterflies & Red/White Roses Layer -->
+    <div class="floating-container" aria-hidden="true">
+        <span class="floater text-2xl sm:text-3xl" style="left: 4%; animation-duration: 19s; animation-delay: 0s;"><span class="flutter">🦋</span></span>
+        <span class="floater text-xl sm:text-2xl" style="left: 14%; animation-duration: 24s; animation-delay: 3s;">🌹</span>
+        <span class="floater text-xl sm:text-2xl" style="left: 26%; animation-duration: 22s; animation-delay: 6s;">
+            <!-- Crisp White Rose SVG -->
+            <svg class="w-7 h-7 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="22" fill="#ffffff" stroke="#f8bbd0" stroke-width="2"/>
+                <path d="M32 16C39 16 44 22 44 28C44 36 32 46 32 46C32 46 20 36 20 28C20 22 25 16 32 16Z" fill="#fff0f5" stroke="#e91e63" stroke-width="1.5"/>
+                <circle cx="32" cy="30" r="6" fill="#fce4ec"/>
+            </svg>
+        </span>
+        <span class="floater text-2xl sm:text-3xl" style="left: 40%; animation-duration: 26s; animation-delay: 1s;"><span class="flutter">🦋</span></span>
+        <span class="floater text-2xl" style="left: 56%; animation-duration: 20s; animation-delay: 4s;">🌹</span>
+        <span class="floater text-xl" style="left: 69%; animation-duration: 25s; animation-delay: 8s;">🤍</span>
+        <span class="floater text-2xl sm:text-3xl" style="left: 81%; animation-duration: 21s; animation-delay: 2s;"><span class="flutter">🦋</span></span>
+        <span class="floater text-xl sm:text-2xl" style="left: 92%; animation-duration: 23s; animation-delay: 5s;">🌹</span>
+        <span class="floater text-lg" style="left: 49%; animation-duration: 28s; animation-delay: 11s;">🤍</span>
+    </div>
+
+    <!-- Sticky White & Pink Header -->
+    <header class="sticky top-0 z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-roseAccent to-crimsonRose flex items-center justify-center text-white font-bold text-lg shadow-lux-pink group-hover:scale-105 transition-transform duration-300">
+                        HM
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg leading-tight text-crimsonRose" data-i18n="brandName">حوراء مهدي</span>
+                        <span class="text-xs text-roseAccent font-medium" data-i18n="brandSub">مهندسة ومطوّرة ويب</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-pink-950/85">
+                    <a href="#home" class="hover:text-roseAccent transition-colors" data-i18n="navHome">الرئيسية</a>
+                    <a href="#services" class="hover:text-roseAccent transition-colors" data-i18n="navServices">الخدمات</a>
+                    <a href="#about" class="hover:text-roseAccent transition-colors" data-i18n="navAbout">نبذة عني</a>
+                    <a href="#contact" class="hover:text-roseAccent transition-colors" data-i18n="navContact">تواصل معي</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-4 py-2 rounded-full bg-pinkSoft border border-pinkPetal text-roseAccent text-sm font-bold hover:bg-pinkBlush transition-all cursor-pointer">
+                        English
+                    </button>
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white border border-pinkPetal text-roseAccent hover:bg-pinkSoft transition-colors" aria-label="Toggle Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-pinkPetal px-4 pt-2 pb-5 space-y-2 shadow-lux-pink">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-pink-950 font-semibold hover:bg-pinkSoft hover:text-roseAccent" data-i18n="navHome">الرئيسية</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-pink-950 font-semibold hover:bg-pinkSoft hover:text-roseAccent" data-i18n="navServices">الخدمات</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-pink-950 font-semibold hover:bg-pinkSoft hover:text-roseAccent" data-i18n="navAbout">نبذة عني</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-pink-950 font-semibold hover:bg-pinkSoft hover:text-roseAccent" data-i18n="navContact">تواصل معي</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pinkPetal shadow-sm text-roseAccent text-sm font-bold">
+                        <span>🌹</span>
+                        <span data-i18n="heroEyebrow">تصميم · برمجة · تطوير</span>
+                        <span>🤍</span>
+                        <span class="flutter">🦋</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-gradient-rose" data-i18n="heroTitle">
+                        المهندسة حوراء مهدي
+                    </h1>
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-pink-950" data-i18n="heroRole">
+                        أحوّل الأفكار إلى تجارب رقمية مميزة.
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-pink-950/75 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroDesc">
+                        أعمل بشغف على بناء مواقع وتطبيقات تجمع بين التصميم العصري، والبرمجة، وسهولة الاستخدام. كل تفصيل يصنع الفرق.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#services" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-crimsonRose to-roseAccent text-white font-bold shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <span data-i18n="ctaServices">استكشف الخدمات</span>
+                            <span>🌹</span>
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-2xl bg-white border-2 border-pinkPetal text-roseAccent font-bold hover:bg-pinkSoft hover:border-roseAccent transition-all">
+                            <span data-i18n="ctaContact">تواصل معي</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- White Glassmorphism Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative glass-card-white rounded-[2rem] p-6 sm:p-8 border border-pinkPetal shadow-lux-pink overflow-hidden">
+                        <!-- Corner red/white floral & butterfly accents -->
+                        <span class="absolute top-4 end-4 text-3xl flutter">🦋</span>
+                        <span class="absolute bottom-3 start-4 text-3xl opacity-80">🌹</span>
+                        <span class="absolute bottom-4 end-5 text-2xl opacity-80">🤍</span>
+
+                        <!-- Window Dots -->
+                        <div class="flex items-center gap-2 mb-6">
+                            <span class="w-3 h-3 rounded-full bg-crimsonRose"></span>
+                            <span class="w-3 h-3 rounded-full bg-roseAccent"></span>
+                            <span class="w-3 h-3 rounded-full bg-pinkPetal"></span>
+                        </div>
+
+                        <!-- Simulated Code Block -->
+                        <div class="bg-pinkSoft/70 rounded-2xl p-5 border border-pinkBlush font-mono text-sm leading-relaxed text-left" dir="ltr">
+                            <p class="text-crimsonRose font-semibold">const <span class="text-roseAccent">developer</span> = {</p>
+                            <p class="pl-4 text-pink-950">name: <span class="text-roseAccent">'Hawraa Mahdi'</span>,</p>
+                            <p class="pl-4 text-pink-950">role: <span class="text-roseAccent">'Web Engineer & Designer'</span>,</p>
+                            <p class="pl-4 text-pink-950">theme: [<span class="text-crimsonRose">'White 🤍'</span>, <span class="text-roseAccent">'Pink 🌸'</span>, <span class="text-crimsonRose">'Red Rose 🌹'</span>],</p>
+                            <p class="pl-4 text-pink-950">passion: <span class="text-roseAccent">'Digital Elegance'</span></p>
+                            <p class="text-crimsonRose font-semibold">};</p>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3 bg-white rounded-2xl p-4 border border-pinkBlush shadow-sm">
+                            <span class="text-2xl">🌹</span>
+                            <div>
+                                <p class="text-sm font-bold text-crimsonRose" data-i18n="cardBadgeTitle">إبداع برمجي بلمسة فنية</p>
+                                <p class="text-xs text-pink-950/70" data-i18n="cardBadgeSub">متجاوب 100% مع جميع الشاشات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Strip (3 Crisp White Cards) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-pinkPetal shadow-lux-pink flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft border border-pinkBlush flex items-center justify-center text-2xl shrink-0">🌹</div>
+                    <div>
+                        <h3 class="font-bold text-crimsonRose text-lg" data-i18n="feat1Title">تصميم أنيق وناعم</h3>
+                        <p class="text-sm text-pink-950/70" data-i18n="feat1Desc">واجهات بيضاء ووردية تعكس هويتك بذوق رفيع.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-pinkPetal shadow-lux-pink flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft border border-pinkBlush flex items-center justify-center text-2xl shrink-0">🤍</div>
+                    <div>
+                        <h3 class="font-bold text-crimsonRose text-lg" data-i18n="feat2Title">كود نظيف وسريع</h3>
+                        <p class="text-sm text-pink-950/70" data-i18n="feat2Desc">برمجة احترافية تضمن سرعة الأداء واستقرار الموقع.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-pinkPetal shadow-lux-pink flex items-center gap-4 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft border border-pinkBlush flex items-center justify-center text-2xl shrink-0">🦋</div>
+                    <div>
+                        <h3 class="font-bold text-crimsonRose text-lg" data-i18n="feat3Title">تجربة مستخدم عصرية</h3>
+                        <p class="text-sm text-pink-950/70" data-i18n="feat3Desc">تصفح سلس وتفاعل لطيف على الهاتف والحاسوب.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (6 Clean White Cards) -->
+        <section id="services" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block text-sm font-bold text-roseAccent bg-white px-4 py-1 rounded-full border border-pinkPetal" data-i18n="servicesEyebrow">ماذا أقدم؟</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-crimsonRose" data-i18n="servicesTitle">الخدمات الهندسية والرقمية 🌹</h2>
+                <p class="text-pink-950/75" data-i18n="servicesSub">حلول متكاملة تجمع بين الجمال البصري والقوة البرمجية لمشروعك.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">🎨</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv1Title">تصميم واجهات الويب (UI/UX)</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv1Desc">ابتكار تصاميم جذابة وعصرية تراعي تناغم الألوان وسهولة تنقل المستخدم.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">💻</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv2Title">تطوير المواقع المتكاملة</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv2Desc">برمجة الواجهات الأمامية والخلفية بأحدث التقنيات لضمان موقع آمن وسريع.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">📱</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv3Title">تصميم متجاوب بالكامل</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv3Desc">مواقع تظهر بأبهى صورة على الهواتف الذكية، الأجهزة اللوحية، وسطح المكتب.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">🌹</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv4Title">صفحات الهبوط التعريفية</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv4Desc">تصميم صفحات هبوط مخصصة لإبراز منتجاتك أو خدماتك بأسلوب مقنع وأنيق.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">📊</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv5Title">لوحات التحكم والتقارير</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv5Desc">بناء لوحات إدارة تفاعلية منظمة تتيح لك متابعة بيانات مشروعك بكل وضوح.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-pinkPetal shadow-lux-pink hover:shadow-lux-hover hover:-translate-y-1.5 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pinkSoft text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">🦋</div>
+                    <h3 class="text-xl font-bold text-crimsonRose mb-2" data-i18n="srv6Title">حلول رقمية مخصصة</h3>
+                    <p class="text-sm text-pink-950/75 leading-relaxed" data-i18n="srv6Desc">تحويل أفكارك الفريدة إلى أدوات ومواقع ويب عملية مصممة خصيصاً لاحتياجك.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="bg-white rounded-[2.5rem] p-7 sm:p-12 border border-pinkPetal shadow-lux-pink grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-block text-sm font-bold text-roseAccent bg-pinkSoft px-4 py-1 rounded-full border border-pinkBlush" data-i18n="aboutEyebrow">تعرّف عليّ</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-crimsonRose" data-i18n="aboutTitle">نبذة عن المهندسة حوراء مهدي 🌹</h2>
+                    <p class="text-pink-950/80 leading-relaxed text-base sm:text-lg" data-i18n="aboutDesc1">
+                        أنا مهندسة ومطوّرة ويب شغوفة بعالم البرمجة وتصميم الواجهات الرقمية. أؤمن أن الموقع الناجح لا يقتصر على الكود النظيف فقط، بل يكتمل بلمسة فنية تعكس جمال الفكرة وسهولة وصولها للمستخدم.
+                    </p>
+                    <p class="text-pink-950/75 leading-relaxed" data-i18n="aboutDesc2">
+                        أسعى دائماً لمواكبة أحدث تقنيات الويب وتقديم أعمال فريدة تجمع بين الأناقة، السرعة، والتجاوب الكامل مع جميع الأجهزة.
+                    </p>
+                </div>
+
+                <!-- Education & Skills Card -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-pinkSoft rounded-3xl p-6 border border-pinkBlush">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-2xl">🎓</span>
+                            <h3 class="font-bold text-lg text-crimsonRose" data-i18n="eduTitle">التعليم والتخصص</h3>
+                        </div>
+                        <p class="text-sm text-pink-950/80 font-medium" data-i18n="eduDesc">بكالوريوس هندسة — تطوير وتصميم أنظمة وتطبيقات الويب الحديثة.</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-pinkPetal shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-2xl">🌹</span>
+                            <h3 class="font-bold text-lg text-crimsonRose" data-i18n="skillsTitle">أبرز المهارات</h3>
+                            <span class="text-lg">🤍</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-pinkSoft rounded-full text-xs font-bold text-roseAccent border border-pinkBlush">HTML5 / CSS3</span>
+                            <span class="px-3 py-1 bg-pinkSoft rounded-full text-xs font-bold text-roseAccent border border-pinkBlush">JavaScript</span>
+                            <span class="px-3 py-1 bg-pinkSoft rounded-full text-xs font-bold text-roseAccent border border-pinkBlush">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-pinkSoft rounded-full text-xs font-bold text-roseAccent border border-pinkBlush">UI / UX Design</span>
+                            <span class="px-3 py-1 bg-pinkSoft rounded-full text-xs font-bold text-roseAccent border border-pinkBlush">Responsive Web</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Direct Contact Card (Elegant White & Pink with Red Rose Highlight) -->
+                <div class="lg:col-span-5 bg-white rounded-[2.5rem] p-8 sm:p-10 border-2 border-pinkPetal shadow-lux-pink flex flex-col justify-between relative overflow-hidden">
+                    <span class="absolute top-6 end-6 text-4xl flutter">🦋</span>
+                    <span class="absolute bottom-6 start-6 text-4xl opacity-25">🌹</span>
+
+                    <div class="space-y-4 relative z-10">
+                        <span class="inline-block px-4 py-1 rounded-full bg-pinkSoft text-roseAccent border border-pinkBlush text-xs font-bold" data-i18n="contactEyebrow">تواصل مباشر</span>
+                        <h2 class="text-3xl font-extrabold text-crimsonRose" data-i18n="contactCardTitle">دعنا نبدأ مشروعك القادم معاً!</h2>
+                        <p class="text-pink-950/75 leading-relaxed text-sm sm:text-base" data-i18n="contactCardDesc">
+                            هل لديك فكرة موقع أو مشروع رقمي؟ يسعدني جداً الاستماع إليك ومساعدتك في تحويلها إلى واقع ملموس.
+                        </p>
+
+                        <!-- Displayed Phone Number -->
+                        <div class="mt-4 p-4 rounded-2xl bg-pinkSoft border border-pinkBlush text-center">
+                            <span class="text-xs font-semibold text-pink-950/65 block mb-1" data-i18n="phoneLabel">رقم الهاتف / واتساب</span>
+                            <span class="text-2xl font-extrabold text-crimsonRose tracking-wider" dir="ltr">07724548091</span>
+                        </div>
+
+                        <!-- Displayed Email Address -->
+                        <div class="mt-3 p-4 rounded-2xl bg-pinkSoft border border-pinkBlush text-center">
+                            <span class="text-xs font-semibold text-pink-950/65 block mb-1" data-i18n="emailLabel">البريد الإلكتروني</span>
+                            <span class="text-base sm:text-lg font-extrabold text-crimsonRose break-all" dir="ltr">hawraaos438@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mt-6 relative z-10">
+                        <!-- Direct WhatsApp Message Button -->
+                        <button type="button" onclick="openWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold flex items-center justify-center gap-3 hover:shadow-lux-hover transition-all shadow-lux-pink cursor-pointer">
+                            <span>💬</span>
+                            <span data-i18n="btnWhatsApp">رسالة واتساب (07724548091)</span>
+                        </button>
+                        <!-- Direct Email Link -->
+                        <a href="mailto:hawraaos438@gmail.com" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseAccent to-crimsonRose text-white font-bold flex items-center justify-center gap-3 hover:shadow-lux-hover transition-all shadow-lux-pink">
+                            <span>✉️</span>
+                            <span data-i18n="btnEmail">مراسلة عبر الإيميل</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Clean White Contact Form -->
+                <div class="lg:col-span-7 bg-white rounded-[2.5rem] p-8 sm:p-10 border border-pinkPetal shadow-lux-pink">
+                    <h3 class="text-2xl font-bold text-crimsonRose mb-6" data-i18n="formTitle">أرسل لي رسالة 🌹</h3>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-950 mb-1.5" data-i18n="labelName">الاسم الكامل</label>
+                                <input id="senderName" type="text" required class="w-full px-4 py-3 rounded-2xl bg-pinkSoft/70 border border-pinkPetal focus:outline-none focus:ring-2 focus:ring-roseAccent/50 text-pink-950" placeholder="...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-pink-950 mb-1.5" data-i18n="labelEmail">البريد الإلكتروني</label>
+                                <input id="senderEmail" type="email" required class="w-full px-4 py-3 rounded-2xl bg-pinkSoft/70 border border-pinkPetal focus:outline-none focus:ring-2 focus:ring-roseAccent/50 text-pink-950" placeholder="example@mail.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-pink-950 mb-1.5" data-i18n="labelMessage">تفاصيل رسالتك أو مشروعك</label>
+                            <textarea id="senderMessage" rows="4" required class="w-full px-4 py-3 rounded-2xl bg-pinkSoft/70 border border-pinkPetal focus:outline-none focus:ring-2 focus:ring-roseAccent/50 text-pink-950 resize-none" placeholder="..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-crimsonRose to-roseAccent text-white font-bold shadow-lux-pink hover:shadow-lux-hover transition-all cursor-pointer" data-i18n="btnSend">
+                            إرسال الرسالة 🌹
+                        </button>
+                    </form>
+
+                    <!-- Instant Confirmation Message -->
+                    <div id="formSuccess" class="hidden mt-5 p-4 rounded-2xl bg-pinkSoft border border-roseAccent/30 text-crimsonRose font-semibold text-sm flex items-center gap-2">
+                        <span>🌹</span>
+                        <span data-i18n="formSuccessMsg">تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها مباشرة إلى hawraaos438@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white border-t border-pinkPetal py-10 px-4">
+        <div class="max-w-7xl mx-auto text-center space-y-3">
+            <div class="flex items-center justify-center gap-3 text-2xl">
+                <span>🌹</span>
+                <span class="flutter">🦋</span>
+                <span>🤍</span>
+            </div>
+
+            <p class="text-lg font-extrabold text-crimsonRose" data-i18n="footerCredit">
+                عمل بواسطة المهندسة حوراء مهدي
+            </p>
+
+            <p class="text-xs text-pink-950/60 pt-1">
+                © 2026 Hawraa Mahdi — All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactivity & Bilingual Translations Script -->
+    <script>
+        const translations = {
+            ar: {
+                brandName: "حوراء مهدي",
+                brandSub: "مهندسة ومطوّرة ويب",
+                navHome: "الرئيسية",
+                navServices: "الخدمات",
+                navAbout: "نبذة عني",
+                navContact: "تواصل معي",
+                heroEyebrow: "تصميم · برمجة · تطوير",
+                heroTitle: "المهندسة حوراء مهدي",
+                heroRole: "أحوّل الأفكار إلى تجارب رقمية مميزة.",
+                heroDesc: "أعمل بشغف على بناء مواقع وتطبيقات تجمع بين التصميم العصري، والبرمجة، وسهولة الاستخدام. كل تفصيل يصنع الفرق.",
+                ctaServices: "استكشف الخدمات",
+                ctaContact: "تواصل معي",
+                cardBadgeTitle: "إبداع برمجي بلمسة فنية",
+                cardBadgeSub: "متجاوب 100% مع جميع الشاشات",
+                feat1Title: "تصميم أنيق وناعم",
+                feat1Desc: "واجهات بيضاء ووردية تعكس هويتك بذوق رفيع.",
+                feat2Title: "كود نظيف وسريع",
+                feat2Desc: "برمجة احترافية تضمن سرعة الأداء واستقرار الموقع.",
+                feat3Title: "تجربة مستخدم عصرية",
+                feat3Desc: "تصفح سلس وتفاعل لطيف على الهاتف والحاسوب.",
+                servicesEyebrow: "ماذا أقدم؟",
+                servicesTitle: "الخدمات الهندسية والرقمية 🌹",
+                servicesSub: "حلول متكاملة تجمع بين الجمال البصري والقوة البرمجية لمشروعك.",
+                srv1Title: "تصميم واجهات الويب (UI/UX)",
+                srv1Desc: "ابتكار تصاميم جذابة وعصرية تراعي تناغم الألوان وسهولة تنقل المستخدم.",
+                srv2Title: "تطوير المواقع المتكاملة",
+                srv2Desc: "برمجة الواجهات الأمامية والخلفية بأحدث التقنيات لضمان موقع آمن وسريع.",
+                srv3Title: "تصميم متجاوب بالكامل",
+                srv3Desc: "مواقع تظهر بأبهى صورة على الهواتف الذكية، الأجهزة اللوحية، وسطح المكتب.",
+                srv4Title: "صفحات الهبوط التعريفية",
+                srv4Desc: "تصميم صفحات هبوط مخصصة لإبراز منتجاتك أو خدماتك بأسلوب مقنع وأنيق.",
+                srv5Title: "لوحات التحكم والتقارير",
+                srv5Desc: "بناء لوحات إدارة تفاعلية منظمة تتيح لك متابعة بيانات مشروعك بكل وضوح.",
+                srv6Title: "حلول رقمية مخصصة",
+                srv6Desc: "تحويل أفكارك الفريدة إلى أدوات ومواقع ويب عملية مصممة خصيصاً لاحتياجك.",
+                aboutEyebrow: "تعرّف عليّ",
+                aboutTitle: "نبذة عن المهندسة حوراء مهدي 🌹",
+                aboutDesc1: "أنا مهندسة ومطوّرة ويب شغوفة بعالم البرمجة وتصميم الواجهات الرقمية. أؤمن أن الموقع الناجح لا يقتصر على الكود النظيف فقط، بل يكتمل بلمسة فنية تعكس جمال الفكرة وسهولة وصولها للمستخدم.",
+                aboutDesc2: "أسعى دائماً لمواكبة أحدث تقنيات الويب وتقديم أعمال فريدة تجمع بين الأناقة، السرعة، والتجاوب الكامل مع جميع الأجهزة.",
+                eduTitle: "التعليم والتخصص",
+                eduDesc: "بكالوريوس هندسة — تطوير وتصميم أنظمة وتطبيقات الويب الحديثة.",
+                skillsTitle: "أبرز المهارات",
+                contactEyebrow: "تواصل مباشر",
+                contactCardTitle: "دعنا نبدأ مشروعك القادم معاً!",
+                contactCardDesc: "هل لديك فكرة موقع أو مشروع رقمي؟ يسعدني جداً الاستماع إليك ومساعدتك في تحويلها إلى واقع ملموس.",
+                phoneLabel: "رقم الهاتف / واتساب",
+                emailLabel: "البريد الإلكتروني",
+                btnWhatsApp: "رسالة واتساب (07724548091)",
+                btnEmail: "مراسلة عبر الإيميل",
+                formTitle: "أرسل لي رسالة 🌹",
+                labelName: "الاسم الكامل",
+                labelEmail: "البريد الإلكتروني",
+                labelMessage: "تفاصيل رسالتك أو مشروعك",
+                btnSend: "إرسال الرسالة 🌹",
+                formSuccessMsg: "تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها مباشرة إلى hawraaos438@gmail.com",
+                footerCredit: "عمل بواسطة المهندسة حوراء مهدي"
+            },
+            en: {
+                brandName: "Hawraa Mahdi",
+                brandSub: "Engineer & Web Developer",
+                navHome: "Home",
+                navServices: "Services",
+                navAbout: "About Me",
+                navContact: "Contact",
+                heroEyebrow: "Design · Code · Develop",
+                heroTitle: "Engineer Hawraa Mahdi",
+                heroRole: "Turning ideas into exceptional digital experiences.",
+                heroDesc: "I passionately build websites and applications that blend modern aesthetics, clean code, and effortless usability. Every detail makes a difference.",
+                ctaServices: "Explore Services",
+                ctaContact: "Contact Me",
+                cardBadgeTitle: "Coding with an Artistic Touch",
+                cardBadgeSub: "100% Responsive on All Devices",
+                feat1Title: "Soft & Elegant Design",
+                feat1Desc: "Pure white and pink interfaces reflecting your brand gracefully.",
+                feat2Title: "Clean & Fast Code",
+                feat2Desc: "Professional development ensuring speed and stability.",
+                feat3Title: "Modern User Experience",
+                feat3Desc: "Smooth navigation on both mobile phones and desktops.",
+                servicesEyebrow: "What I Offer",
+                servicesTitle: "Digital & Engineering Services 🌹",
+                servicesSub: "Complete solutions combining visual beauty with programming power.",
+                srv1Title: "UI/UX Web Design",
+                srv1Desc: "Crafting attractive, modern layouts focused on color harmony and ease of navigation.",
+                srv2Title: "Full-Stack Web Development",
+                srv2Desc: "Building frontend and backend systems with the latest technologies for speed and security.",
+                srv3Title: "Responsive Design",
+                srv3Desc: "Websites that look stunning on smartphones, tablets, and desktop screens.",
+                srv4Title: "Landing Pages",
+                srv4Desc: "Custom landing pages designed to showcase your products or services persuasively.",
+                srv5Title: "Dashboards & Analytics",
+                srv5Desc: "Organized interactive admin panels to track your project data effortlessly.",
+                srv6Title: "Custom Digital Solutions",
+                srv6Desc: "Transforming unique ideas into practical web tools tailored to your needs.",
+                aboutEyebrow: "Get to Know Me",
+                aboutTitle: "About Engineer Hawraa Mahdi 🌹",
+                aboutDesc1: "I am a web engineer and developer passionate about coding and digital interface design. I believe a successful website goes beyond clean code—it shines with an artistic touch.",
+                aboutDesc2: "I continuously keep up with the latest web technologies to deliver unique projects balancing elegance, speed, and responsiveness.",
+                eduTitle: "Education & Focus",
+                eduDesc: "Bachelor of Engineering — Modern Web Systems & Applications Development.",
+                skillsTitle: "Key Skills",
+                contactEyebrow: "Direct Contact",
+                contactCardTitle: "Let's Start Your Next Project!",
+                contactCardDesc: "Have a website idea or digital project? I would love to hear from you and help bring it to life.",
+                phoneLabel: "Phone / WhatsApp Number",
+                emailLabel: "Email Address",
+                btnWhatsApp: "WhatsApp Message (07724548091)",
+                btnEmail: "Send an Email",
+                formTitle: "Send Me a Message 🌹",
+                labelName: "Full Name",
+                labelEmail: "Email Address",
+                labelMessage: "Message or Project Details",
+                btnSend: "Send Message 🌹",
+                formSuccessMsg: "Your message is ready and your email app has been opened to send it directly to hawraaos438@gmail.com",
+                footerCredit: "Made by Engineer Hawraa Mahdi"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            const langBtn = document.getElementById('langToggle');
+
+            htmlEl.lang = currentLang;
+            // Keep dir locked to "rtl" so the layout, alignment, and element positions never flip or move
+            langBtn.textContent = currentLang === 'ar' ? 'English' : 'عربي';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function openWhatsApp() {
+            const proto = 'https:' + '/' + '/';
+            const domain = 'wa' + '.me/';
+            const phone = '964' + '7724548091';
+            const greeting = currentLang === 'ar'
+                ? 'مرحباً مهندسة حوراء، أود الاستفسار عن خدمات تصميم وتطوير المواقع.'
+                : 'Hello Engineer Hawraa, I would like to inquire about your web design and development services.';
+            const target = proto + domain + phone + '?text=' + encodeURIComponent(greeting);
+            window.open(target, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+
+            const subject = encodeURIComponent(
+                currentLang === 'ar'
+                    ? `رسالة جديدة من ${name} عبر الموقع الشخصي`
+                    : `New message from ${name} via Portfolio`
+            );
+
+            const body = encodeURIComponent(
+                currentLang === 'ar'
+                    ? `الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\nالرسالة:\n${message}`
+                    : `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+            );
+
+            const mailTarget = 'mailto:' + 'hawraaos438@gmail.com' + '?subject=' + subject + '&body=' + body;
+            window.location.href = mailTarget;
+
+            const successBox = document.getElementById('formSuccess');
+            successBox.classList.remove('hidden');
+            event.target.reset();
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
